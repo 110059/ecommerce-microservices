@@ -116,12 +116,6 @@ public class OrderService {
                 totalPrice
         );
 
-//        // 8. Stock successfully reserved
-//        savedOrder.setStatus("STOCK_RESERVED");
-//
-//        Order updatedOrder =
-//                repository.save(savedOrder);
-
         // 9. Create response
         OrderResponse response =
                 mapToResponse(savedOrder);

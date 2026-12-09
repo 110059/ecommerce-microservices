@@ -16,7 +16,7 @@ public class ProductOutboxPublisher {
     private final OutboxEventRepository outboxEventRepository;
     private final KafkaTemplate<String, String> kafkaTemplate;
 
-    @Scheduled(fixedDelay = 30000)
+    @Scheduled(fixedDelay = 40000)
     public void publishEvents() {
 
         List<OutboxEvent> events =

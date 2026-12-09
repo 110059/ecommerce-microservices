@@ -4,12 +4,25 @@ import com.user.model.User;
 import com.user.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+// config server test
+import org.springframework.beans.factory.annotation.Value;
 
 import java.util.List;
 
 @RestController
 @RequestMapping("/users")
 public class UserController {
+
+    //config server test
+    @Value("${app.name}")
+    private String appName;
+
+    @Value("${app.version}")
+    private String appVersion;
+
+    @Value("${app.message}")
+    private String appMessage;
+    //config server test end
 
     @Autowired
     private UserService service;
@@ -42,5 +55,13 @@ public class UserController {
     @GetMapping("/profile")
     public String profile() {
         return "Logged In";
+    }
+
+    // config server test
+    @GetMapping("/config")
+    public String getConfig() {
+        return "App Name: " + appName
+                + ", Version: " + appVersion
+                + ", Message: " + appMessage;
     }
 }
