@@ -8,7 +8,9 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.beans.factory.annotation.Value;
 
 import java.util.List;
+import org.springframework.cloud.context.config.annotation.RefreshScope;
 
+@RefreshScope // refresh config from config server automatically
 @RestController
 @RequestMapping("/users")
 public class UserController {

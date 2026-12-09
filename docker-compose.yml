@@ -66,6 +66,33 @@ services:
     networks:
       - micro-net
 
+  # ========================
+  # CONFIG SERVER
+  # ========================
+  config-server:
+    build:
+      context: ./config-server
+      dockerfile: Dockerfile
+    container_name: config-server
+
+    ports:
+      - "8888:8888"
+
+    volumes:
+      - ./config-server/src/main/resources/config-repo:/config-repo:ro
+
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c '</dev/tcp/127.0.0.1/8888'"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+    restart: unless-stopped
+
+    networks:
+      - micro-net
+
 
   # ========================
   # EUREKA SERVER
@@ -115,18 +142,22 @@ services:
       - "8081:8081"  #if port given it will expose with this port also
 
     depends_on:
-      - mysql
-      - kafka
-      - eureka-server
+      mysql:
+        condition: service_started
+      kafka:
+        condition: service_started
+      eureka-server:
+        condition: service_started
+      config-server:
+        condition: service_healthy
 
     environment:
       SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/microservices
       SPRING_DATASOURCE_USERNAME: root
       SPRING_DATASOURCE_PASSWORD: root
-
       SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:9092
-
       EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka
+      SPRING_CONFIG_IMPORT: optional:configserver:http://config-server:8888
 
     networks:
       - micro-net
